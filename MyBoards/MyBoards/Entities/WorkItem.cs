@@ -1,0 +1,23 @@
+﻿namespace MyBoards.Entities
+{
+    public class WorkItem
+    {
+        public string State { get; set; }
+        public string Aread { get; set; }
+        public string InterationPath { get; set; }
+        public int Priority { get; set; }
+
+        // Epic
+        public  DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+
+        // Issue
+        public decimal Effort { get; set; }
+
+        // Task
+        public string Activity { get; set; }
+        public decimal  RemainingWork { get; set; }
+
+        public string Type { get; set; }
+    }
+}
