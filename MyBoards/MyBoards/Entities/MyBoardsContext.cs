@@ -12,21 +12,17 @@ namespace MyBoards.Entities
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Tag> Tags { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<WorkItemTag> WorkItemTags { get; set; }
+        public DbSet<WorkItemState> WorkItemStates { get; set; }
 
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Do invidually for each entity.
-            modelBuilder.Entity<WorkItem>()
-                .Property(x => x.State)
-                .IsRequired();
-
-            // Or use a lambda expression to do for multiple entities.
             modelBuilder.Entity<WorkItem>(eb =>
             {
                 eb.Property(wi => wi.Activity)
                     .HasMaxLength(200);
-                eb.Property(wi => wi.InterationPath)
-                    .HasColumnName("Interation_Path");
+                eb.Property(wi => wi.IterationPath)
+                    .HasColumnName("Iteration_Path");
                 eb.Property(x => x.Effort)
                     .HasPrecision(5, 2);
                 eb.Property(x => x.Area)
@@ -37,6 +33,8 @@ namespace MyBoards.Entities
                     .HasPrecision(14, 2);
                 eb.Property(wi => wi.Priority)
                     .HasDefaultValue(1);
+                eb.Property(wi => wi.StateId)
+                    .IsRequired();
             });
 
             modelBuilder.Entity<Comment>(eb =>
@@ -47,6 +45,49 @@ namespace MyBoards.Entities
                 eb.Property(c => c.UpdatedDate)
                     .ValueGeneratedOnUpdate();    // Entity Framework value generated on update.
             });
+
+            modelBuilder.Entity<WorkItemState>(eb => 
+            {
+                eb.Property(s => s.Value)
+                    .HasMaxLength(50)
+                    .IsRequired();
+            });
+
+            // Relationships
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Address)
+                .WithOne(a => a.User)
+                .HasForeignKey<Address>(a => a.UserId);
+
+            modelBuilder.Entity<WorkItem>()
+                .HasMany(wi => wi.Comments)
+                .WithOne(c => c.WorkItem)
+                .HasForeignKey(c => c.WorkItemId);
+
+            modelBuilder.Entity<WorkItemState>()
+                .HasMany(s => s.WorkItems)
+                .WithOne(wi => wi.State)
+                .HasForeignKey(wi => wi.StateId);
+
+            modelBuilder.Entity<User>()
+                .HasMany(u =>u.WorkItems)
+                .WithOne(wi => wi.Author)
+                .HasForeignKey(wi => wi.AuthorId);
+
+            modelBuilder.Entity<WorkItemTag>(eb =>
+            { 
+                eb.HasKey(wit => new { wit.WorkItemId, wit.TagId });
+
+                eb.HasOne(wit => wit.WorkItem)
+                    .WithMany(wi => wi.WorkItemTags)
+                    .HasForeignKey(wit => wit.WorkItemId);
+
+                eb.HasOne(wit => wit.Tag)
+                    .WithMany(t => t.WorkItemTags)
+                    .HasForeignKey(wit => wit.TagId);
+            });
+
+
         }
     }
 }
