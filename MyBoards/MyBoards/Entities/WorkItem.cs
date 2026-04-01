@@ -2,6 +2,7 @@
 {
     public class WorkItem
     {
+        public int Id { get; set; }
         public string State { get; set; }
         public string Aread { get; set; }
         public string InterationPath { get; set; }
