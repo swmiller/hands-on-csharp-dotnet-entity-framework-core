@@ -35,6 +35,17 @@ namespace MyBoards.Entities
                     .HasPrecision(3);
                 eb.Property(wi => wi.RemainingWork)
                     .HasPrecision(14, 2);
+                eb.Property(wi => wi.Priority)
+                    .HasDefaultValue(1);
+            });
+
+            modelBuilder.Entity<Comment>(eb =>
+            {
+                eb.Property(c => c.CreatedDate)
+                    .HasDefaultValueSql("getutcdate()");    // SQL server side default value.
+
+                eb.Property(c => c.UpdatedDate)
+                    .ValueGeneratedOnUpdate();    // Entity Framework value generated on update.
             });
         }
     }
