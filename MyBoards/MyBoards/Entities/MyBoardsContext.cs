@@ -14,27 +14,34 @@ namespace MyBoards.Entities
         public DbSet<User> Users { get; set; }
         public DbSet<WorkItemTag> WorkItemTags { get; set; }
         public DbSet<WorkItemState> WorkItemStates { get; set; }
+        public DbSet<Epic> Epics { get; set; }
+        public DbSet<Issue> Issues { get; set; }
+        public DbSet<Task> Tasks { get; set; }
 
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<WorkItem>(eb =>
             {
-                eb.Property(wi => wi.Activity)
-                    .HasMaxLength(200);
                 eb.Property(wi => wi.IterationPath)
                     .HasColumnName("Iteration_Path");
-                eb.Property(x => x.Effort)
-                    .HasPrecision(5, 2);
                 eb.Property(x => x.Area)
                     .HasMaxLength(200);
-                eb.Property(wi => wi.EndDate)
-                    .HasPrecision(3);
-                eb.Property(wi => wi.RemainingWork)
-                    .HasPrecision(14, 2);
                 eb.Property(wi => wi.Priority)
                     .HasDefaultValue(1);
                 eb.Property(wi => wi.StateId)
                     .IsRequired();
+            });
+
+            modelBuilder.Entity<Epic>(eb => 
+            {
+                eb.Property(e => e.EndDate)
+                    .HasPrecision(3);
+            });
+
+            modelBuilder.Entity<Issue>(eb =>
+            {
+                eb.Property(i => i.Effort)
+                    .HasPrecision(5,2);
             });
 
             modelBuilder.Entity<Comment>(eb =>
@@ -51,6 +58,14 @@ namespace MyBoards.Entities
                 eb.Property(s => s.Value)
                     .HasMaxLength(50)
                     .IsRequired();
+            });
+
+            modelBuilder.Entity<Task>(eb => 
+            {
+                eb.Property(wi => wi.Activity)
+                    .HasMaxLength(200);
+                eb.Property(wi => wi.RemainingWork)
+                    .HasPrecision(14, 2);
             });
 
             // Relationships
