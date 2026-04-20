@@ -56,7 +56,7 @@ namespace MyBoards.Entities
             modelBuilder.Entity<WorkItemState>(eb => 
             {
                 eb.Property(s => s.Value)
-                    .HasMaxLength(50)
+                    .HasMaxLength(60)
                     .IsRequired();
             });
 

@@ -21,21 +21,4 @@ namespace MyBoards.Entities
         public WorkItemState State { get; set; }
         public int StateId { get; set; }
     }
-
-    public class Epic : WorkItem
-    {
-        public DateTime? StartDate { get; set; }
-        public DateTime? EndDate { get; set; }
-    }
-
-    public class Issue : WorkItem
-    {
-        public decimal? Effort { get; set; }
-    }
-
-    public class Task : WorkItem
-    {
-        public string? Activity { get; set; }
-        public decimal? RemainingWork { get; set; }
-    }
 }
